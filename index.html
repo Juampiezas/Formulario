@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Médico Multipágina</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Formulario Médico</h1>
+            <p>Complete toda la información requerida en cada sección</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-steps">
+                <div class="progress-line">
+                    <div class="progress-line-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle active" data-step="1">1</div>
+                    <div class="step-label">Datos Personales</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle" data-step="2">2</div>
+                    <div class="step-label">Familiares</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle" data-step="3">3</div>
+                    <div class="step-label">Condiciones</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle" data-step="4">4</div>
+                    <div class="step-label">Internamientos</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title" id="pageTitle">Datos Personales</h2>
+                <p class="card-description" id="pageDescription">Ingrese su información personal básica</p>
+            </div>
+
+            <!-- Página 1 -->
+            <div class="form-page active" id="page1">
+                <form id="formDatosPersonales">
+                    <div class="form-grid form-grid-2">
+                        <div class="form-group">
+                            <label for="nombre">Nombre *</label>
+                            <input type="text" id="nombre" required>
+                            <span class="error-message">El nombre es requerido (mín. 2 caracteres)</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="apellidos">Apellidos *</label>
+                            <input type="text" id="apellidos" required>
+                            <span class="error-message">Los apellidos son requeridos (mín. 2 caracteres)</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="edad">Edad *</label>
+                            <input type="number" id="edad" min="1" max="120" required>
+                            <span class="error-message">Edad inválida (1-120)</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono *</label>
+                            <input type="tel" id="telefono" required>
+                            <span class="error-message">Teléfono inválido (mín. 8 dígitos)</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                            <span class="error-message">Email inválido</span>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="direccion">Dirección *</label>
+                            <input type="text" id="direccion" required>
+                            <span class="error-message">La dirección es requerida (mín. 5 caracteres)</span>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <div></div>
+                        <button type="submit" class="button button-primary">
+                            Siguiente →
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Página 2 -->
+            <div class="form-page" id="page2">
+                <form id="formFamiliar">
+                    <div class="form-grid form-grid-3">
+                        <div class="form-group">
+                            <label for="nombreFamiliar">Nombre</label>
+                            <input type="text" id="nombreFamiliar">
+                        </div>
+                        <div class="form-group">
+                            <label for="parentesco">Parentesco</label>
+                            <input type="text" id="parentesco">
+                        </div>
+                        <div class="form-group">
+                            <label for="edadFamiliar">Edad</label>
+                            <input type="number" id="edadFamiliar" min="0" max="120">
+                        </div>
+                    </div>
+                    <button type="submit" class="button button-secondary">
+                        ➕ <span id="btnFamiliarText">Agregar Familiar</span>
+                    </button>
+                </form>
+
+                <div id="familiaresTableContainer"></div>
+
+                <div class="form-actions">
+                    <button type="button" class="button button-outline" onclick="previousPage()">
+                        ← Anterior
+                    </button>
+                    <button type="button" class="button button-primary" onclick="nextPage()">
+                        Siguiente →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Página 3 -->
+            <div class="form-page" id="page3">
+                <form id="formCondicion">
+                    <div class="form-grid form-grid-2">
+                        <div class="form-group">
+                            <label for="enfermedad">Enfermedad</label>
+                            <input type="text" id="enfermedad">
+                        </div>
+                        <div class="form-group">
+                            <label for="tiempoCondicion">Tiempo con la condición</label>
+                            <input type="text" id="tiempoCondicion" placeholder="Ej: 2 años">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="detalleCondicion">Detalle</label>
+                            <textarea id="detalleCondicion"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="button button-secondary">
+                        ➕ <span id="btnCondicionText">Agregar Condición</span>
+                    </button>
+                </form>
+
+                <div id="condicionesTableContainer"></div>
+
+                <div class="form-actions">
+                    <button type="button" class="button button-outline" onclick="previousPage()">
+                        ← Anterior
+                    </button>
+                    <button type="button" class="button button-primary" onclick="nextPageCondiciones()">
+                        Siguiente →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Página 4 -->
+            <div class="form-page" id="page4">
+                <form id="formInternamiento">
+                    <div class="form-grid form-grid-2">
+                        <div class="form-group">
+                            <label for="fechaInternamiento">Fecha</label>
+                            <input type="date" id="fechaInternamiento">
+                        </div>
+                        <div class="form-group">
+                            <label for="centroMedico">Centro Médico</label>
+                            <input type="text" id="centroMedico">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="diagnostico">Diagnóstico</label>
+                            <textarea id="diagnostico"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="button button-secondary">
+                        ➕ <span id="btnInternamientoText">Agregar Internamiento</span>
+                    </button>
+                </form>
+
+                <div id="internamientosTableContainer"></div>
+
+                <div class="form-actions">
+                    <button type="button" class="button button-outline" onclick="previousPage()">
+                        ← Anterior
+                    </button>
+                    <button type="button" class="button button-primary" onclick="finalizarFormulario()">
+                        💾 Finalizar y Guardar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
